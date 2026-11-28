@@ -19,6 +19,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run independent zero-float auditor
         run: python -B -W error independent_audit.py
+      - name: Run exact-Q asymptotic limit LP dual certifier (D=2..6, 15)
+        run: python -B -W error sparse_partition_simplex_lp.py --certify-limit --max-d 15
 
   verify-lean4-kernel:
     name: Lean 4.36.0 Pure-Core Kernel Verification (Zero Sorry / Zero Custom Axioms)

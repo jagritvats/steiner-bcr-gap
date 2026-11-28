@@ -26,7 +26,66 @@ import os
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
-from bcr_lab import SteinerInstance, solve_steiner_exact
+
+
+def floor_dec(q: Fraction, digits: int = 8) -> str:
+    """Exact floor-truncated decimal string for a nonnegative Fraction (zero floats)."""
+    scale = 10 ** digits
+    v = (q.numerator * scale) // q.denominator
+    return f"{v // scale}.{v % scale:0{digits}d}"
+
+
+def ceil_dec(q: Fraction, digits: int = 6) -> str:
+    """Exact ceiling-rounded decimal string for a nonnegative Fraction (zero floats)."""
+    scale = 10 ** digits
+    v = (q.numerator * scale + q.denominator - 1) // q.denominator
+    return f"{v // scale}.{v % scale:0{digits}d}"
+
+
+def solve_steiner_exact_int_dw(dist_int: list[list[int]], terms: list[int]) -> int:
+    """100% exact-integer Dreyfus-Wagner DP (zero floats, zero tolerances)."""
+    n = len(dist_int)
+    k = len(terms)
+    d = [row[:] for row in dist_int]
+    for mid in range(n):
+        dm = d[mid]
+        for i in range(n):
+            dim = d[i][mid]
+            di = d[i]
+            for j in range(n):
+                nd = dim + dm[j]
+                if nd < di[j]:
+                    di[j] = nd
+    m_bits = k - 1
+    full = (1 << m_bits) - 1
+    INF = 10**30
+    dp = [[INF] * n for _ in range(1 << m_bits)]
+    for i in range(m_bits):
+        ti = terms[i]
+        dp[1 << i] = d[ti][:]
+    for mask in range(1, full + 1):
+        if (mask & (mask - 1)) == 0:
+            continue
+        cur = dp[mask]
+        sub = (mask - 1) & mask
+        while sub > 0:
+            other = mask ^ sub
+            if sub < other:
+                d_sub, d_oth = dp[sub], dp[other]
+                for v in range(n):
+                    cand = d_sub[v] + d_oth[v]
+                    if cand < cur[v]:
+                        cur[v] = cand
+            sub = (sub - 1) & mask
+        base = cur[:]
+        for v in range(n):
+            best = base[v]
+            for u in range(n):
+                cand = base[u] + d[u][v]
+                if cand < best:
+                    best = cand
+            cur[v] = best
+    return dp[full][terms[k - 1]]
 
 
 def fact(n: int) -> int:
@@ -258,7 +317,7 @@ def audit_orbit_certificate_from_scratch(cert_path: str):
     assert L_check == Fraction(cert["BCR_upper_num"], cert["BCR_upper_den"])
     assert gap_check == Fraction(cert["GAP_lower_num"], cert["GAP_lower_den"])
     print(f"  [AUDIT PASS 100%] {os.path.basename(cert_path):28s} | D={D:2d} k={k:5d} | "
-          f"OPT={k-1:5d} BCR<={float(L_check):10.6f} | GAP>={float(gap_check):.8f} > 6/5? {gap_check > Fraction(6, 5)}", flush=True)
+          f"OPT={k-1:5d} BCR<={ceil_dec(L_check, 6):>10s} | GAP>={floor_dec(gap_check, 8)} > 6/5? {gap_check > Fraction(6, 5)}", flush=True)
     return gap_check
 
 
@@ -384,16 +443,17 @@ def concrete_full_graph_lifting_audit(D: int, k: int):
 
     assert tot_cost_conc == L_orb, f"CONCRETE COST MISMATCH: {tot_cost_conc} != {L_orb}"
 
-    # Check concrete exact Steiner OPT via Dreyfus-Wagner on complete metric graph!
-    edges_dw = []
-    for i in range(n):
-        for j in range(i + 1, n):
-            d = sum(abs(a - b) for a, b in zip(verts[i], verts[j])) / (2.0 * D)
-            edges_dw.append((i, j, d))
-    opt_dw, _ = solve_steiner_exact(SteinerInstance(n, edges_dw, terms, f"conc_D{D}_k{k}"))
-    assert abs(opt_dw - (k - 1)) < 1e-9
+    # Check concrete exact Steiner OPT via 100% exact-integer Dreyfus-Wagner (scaled by 2*D, zero floats!)
+    dist_int = [
+        [sum(abs(a - b) for a, b in zip(verts[i], verts[j])) for j in range(n)]
+        for i in range(n)
+    ]
+    opt_dw_scaled = solve_steiner_exact_int_dw(dist_int, terms)
+    assert opt_dw_scaled == 2 * D * (k - 1), (
+        f"EXACT INT DW OPT MISMATCH: {opt_dw_scaled} != {2 * D * (k - 1)}"
+    )
     print(f"  [CONCRETE FULL-GRAPH LIFT PASS 100%] D={D} k={k} (V={n}, {k-1} commodities, {len(x_conc)} active arcs) | "
-          f"COST={float(tot_cost_conc):.10f} == ORBIT_L={float(L_orb):.10f} | DW_OPT={opt_dw:.1f}", flush=True)
+          f"COST={ceil_dec(tot_cost_conc, 10)} == ORBIT_L | EXACT_INT_DW_OPT={opt_dw_scaled}/{2*D}=={k-1}", flush=True)
 
 
 def concrete_200d_vertex_lifting_audit_G8_200(cert_path: str):
@@ -578,8 +638,18 @@ def concrete_200d_vertex_lifting_audit_G8_200(cert_path: str):
     print(f"  [CONCRETE 200-DIM G_{{8,200}} LIFT PASS 100%] {len(steiner_v8_ids)}/358 active Steiner orbits | "
           f"{total_directed_arcs:,} concrete directed arcs checked in exact Q | "
           f"Lean S_X=100 cost={lean_scaled_cost}/{2*D*M*S_X} gap={lean_scaled_opt}/{lean_scaled_cost}="
-          f"{lean_scaled_opt/lean_scaled_cost:.8f} > 12037/10000 > 6/5", flush=True)
+          f"{floor_dec(Fraction(lean_scaled_opt, lean_scaled_cost), 8)} > 12037/10000 > 6/5", flush=True)
     return len(steiner_v8_ids), total_directed_arcs
+
+
+REQUIRED_BUNDLED_CERTS = {
+    "cert_smallk_D18_k20.json",
+    "cert_lean_D7_k200.json",
+    "cert_lean_D8_k100.json",
+    "cert_lean_D8_k200.json",
+    "cert_record_D16_k10000.json",
+    "cert_record_D20_k2000.json",
+}
 
 
 def main():
@@ -594,7 +664,11 @@ def main():
 
     print("\n=== 3. INDEPENDENT ZERO-FLOAT AUDIT OF ALL BUNDLED > 6/5 CERTIFICATES ===", flush=True)
     cert_files = sorted(certs_dir.glob("cert_*.json"))
-    assert cert_files, f"No cert_*.json files found in {certs_dir}"
+    found_names = {p.name for p in cert_files}
+    assert found_names == REQUIRED_BUNDLED_CERTS, (
+        f"Bundled certificate set mismatch! Missing={sorted(REQUIRED_BUNDLED_CERTS - found_names)}, "
+        f"Unexpected={sorted(found_names - REQUIRED_BUNDLED_CERTS)}"
+    )
     for cert_path in cert_files:
         audit_orbit_certificate_from_scratch(str(cert_path))
 
