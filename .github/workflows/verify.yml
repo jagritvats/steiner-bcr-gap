@@ -1,0 +1,38 @@
+name: Verify Steiner BCR Gap Certificates & Lean 4 Kernel Proof
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-python-audit:
+    name: Independent Zero-Float Audit & Concrete Full-Graph Lifting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run independent zero-float auditor
+        run: python -B -W error independent_audit.py
+
+  verify-lean4-kernel:
+    name: Lean 4.36.0 Pure-Core Kernel Verification (Zero Sorry / Zero Custom Axioms)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          set -euo pipefail
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Typecheck BCRGapBreakthrough.lean & audit #print axioms with Lean 4.36.0 kernel
+        run: |
+          set -euo pipefail
+          lean BCRGapBreakthrough.lean | tee lean_output.txt
+          ! grep -E '(sorryAx|Lean\.ofReduceBool|LC\.ofReduceBool|Lean\.trustCompiler)' lean_output.txt
+          ! grep -E '^\s*axiom\b' BCRGapBreakthrough.lean

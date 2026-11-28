@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these verification artifacts or cite these lower bounds, please cite this work using the metadata below."
+title: "Breaking the 6/5 and 73/60 Integrality Gap Barriers for the Bidirected Cut Relaxation of Steiner Tree via Partition-Lattice Simplex Embeddings"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+authors:
+  - family-names: "Vats"
+    given-names: "Jagrit"
+    email: "jagritvats6@gmail.com"
+    affiliation: "Independent Researcher, Bengaluru, India"
+keywords:
+  - Steiner tree
+  - bidirected cut relaxation
+  - integrality gap
+  - linear programming
+  - multi-commodity flow
+  - simplex embedding
+  - Lean 4
+  - formal verification
+repository-code: "https://github.com/jagritvats/steiner-bcr-gap"
+url: "https://github.com/jagritvats/steiner-bcr-gap"
