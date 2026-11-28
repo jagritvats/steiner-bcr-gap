@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{microtype}
 
@@ -70,6 +71,7 @@ By contrast, progress on \emph{lower bounds} for $\gamma(\BCR)$ has been remarka
 \centering
 \caption{Historical progression of proved lower and upper bounds on the integrality gap of $\BCR$, together with our non-certified floating-point asymptotic LP exploration.}
 \label{tab:history}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcl@{}}
 \toprule
 Reference & Class & Bound & Type \\
@@ -87,7 +89,8 @@ Paschmanns--Traub (2026)~\cite{PT26} & MST-optimal & $\le 12/7 \approx 1.7143$ &
 Byrka--Grandoni--Traub (2024)~\cite{BGT24} & General & $\le 1.9988$ & Proved upper bound \\
 Paschmanns--Traub (2026)~\cite{PT26} & General & $\le 1.898$ & Proved upper bound \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Our Contributions}
@@ -96,9 +99,10 @@ We construct a clean, canonical family of finite metric Steiner tree instances $
 
 \begin{theorem}[Exact Universal Lower Bound for Above-Simplex Clouds]\label{thm:universal}
 For every finite above-simplex point cloud $V \supseteq \{e_1, \dots, e_k\} \subset \R_{\ge 0}^k$ (satisfying $\sum_{i=1}^k z_i(v) \ge 1$ for all $v \in V$) equipped with the $\ell_1$-half metric $c(u, v) = \frac{1}{2}\|z(u) - z(v)\|_1$,
-\[
-\OPT_{\BCRpone}(V, R, c) \;=\; \OPT_{\BCRptwo}(V, R, c) \;=\; \OPT_{\HYP}(V, R, c) \;=\; \OPT_{\SimpEmbtwo}(V, R, c) \;=\; \OPT_{\mathrm{Steiner}}(V, R, c) \;=\; k - 1.
-\]
+\begin{align*}
+\OPT_{\BCRpone}(V, R, c) &\;=\; \OPT_{\BCRptwo}(V, R, c) \;=\; \OPT_{\HYP}(V, R, c) \\
+&\;=\; \OPT_{\SimpEmbtwo}(V, R, c) \;=\; \OPT_{\mathrm{Steiner}}(V, R, c) \;=\; k - 1.
+\end{align*}
 In particular, every instance $G_{D, k}$ is MST-optimal.
 \end{theorem}
 
@@ -241,6 +245,7 @@ To obtain 100\% zero-float rational certificates from numerical interior-point s
 \centering
 \caption{Zero-float exact rational ($\Q$) primal multi-commodity flow certificates on finite instances $G_{D, k}$.}
 \label{tab:finite}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccl@{}}
 \toprule
 Instance $(D, k)$ & Cap & $\OPT$ & Active $|\mathcal{P}|$ & Exact $\OPT_{\BCR} \le$ & Certified Gap $\ge$ & Status \\
@@ -260,7 +265,8 @@ $\mathbf{(16, 10000)}$ & $\mathbf{m_{\max}{=}9}$ & $\mathbf{9999}$ & $\mathbf{45
 $(18, 2000)$ & $m_{\max}{=}10, \ell_{\max}{=}7$ & $1999$ & $441$ & $1641.861047$ & $1.21752080$ & Zero-float $\Q$ ($> 73/60$) \\
 $\mathbf{(20, 2000)}$ & $\mathbf{m_{\max}{=}11, \ell_{\max}{=}7}$ & $\mathbf{1999}$ & $\mathbf{647}$ & $\mathbf{1641.177809}$ & $\mathbf{1.21802768}$ & \textbf{Audited record ($> 73/60$)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:finite} summarizes our certified finite graphs (for $G_{8, 200}$, the pre-rounding exact-$\Q$ certificate achieves cost $165.31966119$ and gap $1.20372857$, while the integer $S_X = 100$ rounding checked in Lean~4 yields exact cost $\frac{132{,}255{,}731}{800{,}000} = 165.31966375$ and gap $\frac{159{,}200{,}000}{132{,}255{,}731} = 1.2037285552\ldots > 12037/10000$). Notice two striking milestones: first, $G_{18, 20}$ breaks $6/5$ with only $20$ terminals; second, $G_{16, 10000}$ ($1.21704718$) and $G_{20, 2000}$ ($1.21802768$)---all bundled in \texttt{certs/} and independently audited from scratch---decisively exceed the quasi-bipartite ceiling $73/60 = 1.216666\ldots$, proving Theorem~\ref{thm:finite} and Corollary~\ref{cor:qb}.
@@ -288,6 +294,7 @@ Table~\ref{tab:asymp} separates the exact rational optima of $\SimpEmb_\infty(D)
 \centering
 \caption{Asymptotic ($k \to \infty$) sparse limit LP $\SimpEmb_\infty(D)$ values ($|\mathcal{P}|$ includes the terminal profile $(D)$ and uses $m_{\max} = D - 1$ unless noted). Top panel: exact rational ($\Q$) optima proved by Theorem~\ref{thm:asymp}. Bottom panel: non-certified numerical floating-point \textsc{HiGHS} exploration (Remark~\ref{rem:numerical}).}
 \label{tab:asymp}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccc@{\qquad}cccc@{}}
 \toprule
 $D$ & $|\mathcal{P}|$ & $\lambda^*$ & Gap LB $1/\lambda^*$ & $D$ & $|\mathcal{P}|$ & $\lambda^*$ & Gap LB $1/\lambda^*$ \\
@@ -307,7 +314,8 @@ $12$ & $176$ & $0.82364187$ & $1.21411992$ & $24$ ($m_{\max}{\le}14$) & $3298$ &
 $14$ & $309$ & $0.82225554$ & $1.21616693$ & $28$ ($m_{\max}{\le}16, \ell_{\max}{\le}7$) & $2551$ & $0.81772083$ & $1.22291125$ \\
 $16$ & $526$ & $0.82068099$ & $1.21850024$ & $\infty$ (Richardson) & --- & $\approx 0.8114$ & $\approx 1.2325$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Machine-Checked Verification in Lean 4.36.0 and Hostile Audit}
@@ -341,7 +349,7 @@ Our results immediately sharpen several fundamental questions:
 \end{enumerate}
 
 \section*{Acknowledgments and Use of AI-Assisted Tools}
-Large language models assisted during the exploratory phase with literature cross-checking, computational search, verification-script scaffolding, and \LaTeX{} exposition. All mathematical claims, derivations, and references were independently audited and verified by the author, who assumes full responsibility for the manuscript. Every finite-graph certificate and algebraic claim is independently certified by deterministic zero-float exact rational arithmetic (\texttt{independent\_audit.py}, including concrete full-graph lifting, exact Dreyfus--Wagner checks, the 67,204-arc concrete 200-dimensional audit on $G_{8, 200}$, and all six bundled JSON certificates) and pure-core \textsc{Lean 4.36.0} kernel verification (\texttt{BCRGapBreakthrough.lean}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), archived at \url{https://github.com/jagritvats/steiner-bcr-gap}.
+Large language models were used during exploratory search, verification-script scaffolding, and \LaTeX{} drafting. Every proof, derivation, and citation was checked by the author, and all finite-graph bounds are independently verified by deterministic zero-float exact rational arithmetic (\texttt{independent\_audit.py}, including concrete full-graph lifting, exact Dreyfus--Wagner checks, the 67,204-arc concrete 200-dimensional audit on $G_{8, 200}$, and all six bundled JSON certificates) and pure-core \textsc{Lean 4.36.0} kernel verification (\texttt{BCRGapBreakthrough.lean}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), archived at \url{https://github.com/jagritvats/steiner-bcr-gap}.
 
 \begin{thebibliography}{10}
 
