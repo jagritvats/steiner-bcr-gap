@@ -43,13 +43,13 @@
 \maketitle
 
 \begin{abstract}
-The Bidirected Cut Relaxation ($\BCR$) is the canonical linear programming relaxation for the Metric Steiner Tree Problem. While recent breakthroughs lowered the general integrality gap upper bound below $2$ to $1.9988$ (Byrka--Grandoni--Traub, FOCS 2024) and $1.898$ (Paschmanns--Traub, 2026), the best proved lower bound has remained stuck at $6/5 = 1.2$ since Vicari (2020), leaving open even whether the general integrality gap of $\BCR$ exceeds the quasi-bipartite upper bound of $73/60 = 1.2166\ldots$ (Goemans--Olver--Rothvo\ss--Zenklusen, STOC 2012).
+The Bidirected Cut Relaxation ($\BCR$) is the canonical linear programming relaxation for the Metric Steiner Tree Problem. While recent advances lowered the general integrality gap upper bound below $2$ to $1.9988$ (Byrka--Grandoni--Traub, FOCS 2024) and $1.898$ (Paschmanns--Traub, 2026), the best proved lower bound has remained stuck at $6/5 = 1.2$ since Vicari (2020), leaving open even whether the general integrality gap of $\BCR$ exceeds the quasi-bipartite upper bound of $73/60 = 1.2166\ldots$ (Goemans--Olver--Rothvo\ss--Zenklusen, STOC 2012).
 
-Working on partition-profile truncations $G_{D, k}$ (with part-size cap $m_{\max}$, support-length cap $\ell_{\max}$, and exact-metric terminal shortcuts) of Vicari's two-layer integer simplex lattice family $\mathrm{SI}_{k-1, D}$~\cite{Vic20} (Definitions~3.3 and~3.6, scaled by $1/(2D)$), we show via exact symmetry reduction and zero-float certification that Vicari's own simplex family shatters \emph{both} $6/5$ (already at $k = 20$) and the quasi-bipartite ceiling $73/60$. First, via a self-contained five-line direct potential identity avoiding $\SimpEmbtwo$ duality, we generalize Vicari's Theorem~3.4 to arbitrary above-simplex clouds and distinguish $\BCRpone$ from $\BCRptwo$, proving unconditionally that $\OPT_{\mathrm{Steiner}} = \OPT_{\BCRpone} = \OPT_{\BCRptwo} = \OPT_{\HYP} = \OPT_{\SimpEmbtwo} = k - 1$ (so every instance $G_{D, k}$ is MST-optimal). Second, we prove an exact combinatorial orbit-ratio identity $(k-1)|\phi| = m(\phi)|\xi|$ collapsing $S_{k-1}/S_{k-2}$-equivariant multi-commodity flow certification to factorial-free integer arithmetic of condition number $O(k)$. Third, using zero-float exact rational ($\Q$) primal multi-commodity flows and exact-integer weak LP duality independently audited from scratch, we certify:
+Working on partition-profile truncations $G_{D, k}$ (with part-size cap $m_{\max} \le D - 1$, support-length cap $\ell_{\max}$, and direct $\ell_1$-metric terminal edges) of the metric closure of Vicari's two-layer integer simplex lattice family $\frac{1}{2D}\mathrm{SI}_{k-1, D}$~\cite{Vic20} (Definitions~3.3 and~3.6), we show via exact symmetry reduction and exact rational certification that Vicari's simplex family surpasses \emph{both} $6/5$ (already at $k = 20$) and the quasi-bipartite ceiling $73/60$. First, via a direct dual-potential proof adapted from the charging/potential framework of~\cite{CDV11,Vic20} to arbitrary above-simplex point clouds and explicitly distinguishing $\BCRpone$ from $\BCRptwo$, we prove unconditionally that $\OPT_{\mathrm{Steiner}} = \OPT_{\BCRpone} = \OPT_{\BCRptwo} = \OPT_{\HYP} = \OPT_{\SimpEmbtwo} = k - 1$ (so every instance $G_{D, k}$ is MST-optimal). Second, we prove an exact combinatorial orbit-ratio identity $(k-1)|\phi| = m(\phi)|\xi|$ collapsing $S_{k-1}/S_{k-2}$-equivariant multi-commodity flow certification to factorial-free integer arithmetic of condition number $O(k)$. Third, using exact rational ($\Q$) primal multi-commodity flows and exact-integer weak LP duality verified from scratch without floating-point arithmetic, we certify:
 \begin{enumerate}
     \item A finite graph with only $k = 20$ terminals ($G_{18, 20}$) achieving gap $\ge 1.20017426 > 6/5$;
     \item A concrete finite graph $G_{8, 200}$ ($k = 200$) achieving exact gap $\ge \frac{1{,}592{,}000{,}000}{1{,}322{,}557{,}310} = \frac{159{,}200{,}000}{132{,}255{,}731} > 1.2037 > 6/5$, whose algebraic potential identity, integer capacity reduction, and complete orbit-compressed multi-commodity flow certificate are kernel-checked in \textsc{Lean 4.36.0} with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero Mathlib dependencies;
-    \item Finite graphs $G_{16, 10000}$ ($\ge 1.21704718$) and $G_{20, 2000}$ ($\ge 1.21802768$) that strictly exceed $73/60 = 1.21666\ldots$, proving unconditionally that general $\BCR$ has a strictly larger integrality gap than quasi-bipartite $\BCR$ (and because $G_{D, k}$ is an induced metric subinstance of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$, every primal certificate simultaneously certifies the same lower bound on Vicari's full $\mathrm{SI}_{k-1, D}$);
+    \item Finite graphs $G_{16, 10000}$ ($\ge 1.21704718$) and $G_{20, 2000}$ ($\ge 1.21802768$) that strictly exceed $73/60 = 1.21666\ldots$, proving unconditionally that general $\BCR$ has a strictly larger integrality gap than quasi-bipartite $\BCR$ (and because $G_{D, k}$ is an induced metric subinstance of the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$, every primal certificate simultaneously certifies the same lower bound on Vicari's full $\mathrm{SI}_{k-1, D}$);
     \item A water-filling corner-normalization lemma and Bolzano--Weierstrass compactness theorem showing that the $k \to \infty$ sparse limit LP $\SimpEmb_\infty(D)$ rigorously lower-bounds $\liminf_{k \to \infty} \OPT_{\mathrm{Steiner}}(G_{D, k}) / \OPT_{\BCR}(G_{D, k})$; exact-integer weak-duality certificates prove $1/\lambda^*_\infty(15) \ge 1.21771885 > 73/60$ and $1/\lambda^*_\infty(28) \ge \frac{3{,}500{,}000{,}000{,}000}{2{,}862{,}022{,}906{,}669} \ge 1.22291124$ (with non-certified continuum Richardson extrapolation $\approx 1.2325$).
 \end{enumerate}
 Simultaneously, $G_{D, k}$ (and hence $\mathrm{SI}_{k-1, D}$) improves the rigorously proved lower bounds for MST-optimal $\BCR$ and the relaxation ratios $\BCRpone/\BCR$, $\BCRptwo/\BCR$, $\HYP/\BCR$, and $\SimpEmbtwo/\SimpEmb$ from $6/5$ to $\ge 1.21802768$ on explicit finite graphs and $\ge 1.22291124$ asymptotically.
@@ -63,11 +63,11 @@ In the \emph{Metric Steiner Tree Problem}, we are given a complete undirected gr
 \end{equation}
 By the max-flow min-cut theorem, a vector $x \in \R_{\ge 0}^A$ is feasible for~\eqref{eq:bcr} if and only if for every non-root terminal $t \in R \setminus \{r\}$ there exists a unit flow $f^{(t)} \in \R_{\ge 0}^A$ from $r$ to $t$ respecting the capacity constraint $f^{(t)}_{uv} \le x_{uv}$ on every arc $(u, v) \in A$.
 
-Determining the exact integrality gap $\gamma(\BCR) := \sup_{(G, R, c)} \OPT_{\mathrm{Steiner}} / \OPT_{\BCR}$ is one of the longest-standing central open problems in approximation algorithms. A famous conjecture of Rajagopalan and Vazirani~\cite{RV99} suggested $\gamma(\BCR)$ might be as small as $4/3$ or even close to $1.2$, whereas for thirty years no upper bound below the trivial factor $2$ (via the terminal minimum spanning tree) was known in general graphs. That upper bound was finally broken in 2024 by Byrka, Grandoni, and Traub~\cite{BGT24} ($1.9988$) and sharpened in February 2026 by Paschmanns and Traub~\cite{PT26} to $1.898$ (and $12/7 \approx 1.7143$ for MST-optimal instances).
+Determining the exact integrality gap $\gamma(\BCR) := \sup_{(G, R, c)} \OPT_{\mathrm{Steiner}} / \OPT_{\BCR}$ is one of the longest-standing central open problems in approximation algorithms. Rajagopalan and Vazirani~\cite{RV99} proved $\gamma(\BCR_{\mathrm{qb}}) \le 3/2$ on quasi-bipartite graphs and asked whether $\gamma(\BCR) < 2$ in general graphs; for over two decades, no upper bound below the trivial factor $2$ (via the terminal minimum spanning tree) was known in general graphs. That upper bound was finally improved in 2024 by Byrka, Grandoni, and Traub~\cite{BGT24} ($1.9988$) and sharpened in February 2026 by Paschmanns and Traub~\cite{PT26} to $1.898$ (and $12/7 \approx 1.7143$ for MST-optimal instances).
 
-By contrast, progress on \emph{lower bounds} for $\gamma(\BCR)$ has been remarkably slow (Table~\ref{tab:history}). Skutella (attributing to Goemans) established $8/7 \approx 1.1429$ using a uniform hypergraph/simplex gadget; Byrka, Grandoni, Rothvo\ss, and Sanit\`a~\cite{BGRS13} raised this to $36/31 \approx 1.1613$; and Vicari~\cite{Vic20} introduced the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$ (Definition~3.3) and its max-coordinate-capped variant $\mathrm{SI}_{d, s, \delta}$ (Definition~3.6), proving $\OPT_{\BCRp} = \OPT_{\HYP} = \OPT_{\mathrm{Steiner}} = 2sd$ (Theorem~3.4) and establishing the standing asymptotic lower bound $6/5 = 1.2$ via an analytical upper bound on $\OPT_{\BCR}(\mathrm{SI}_{d, s})$ (while computational studies on small metric instances~\cite{BVGMG24} remained well below $6/5$). Meanwhile, on \emph{quasi-bipartite} graphs (where Steiner vertices form an independent set), Goemans, Olver, Rothvo\ss, and Zenklusen~\cite{GORZ12} proved $\gamma(\BCR_{\mathrm{qb}}) \le 73/60 = 1.21666\ldots$ (see also~\cite{CDV11,FKOS16}). Because $6/5 = 1.2 < 73/60$, it remained unknown whether $\gamma(\BCR)$ on general graphs even exceeds the quasi-bipartite regime.
+By contrast, progress on \emph{lower bounds} for $\gamma(\BCR)$ has been remarkably slow (Table~\ref{tab:history}). Goemans and Skutella (1996)~\cite{CDV11,BGRS13} established $8/7 \approx 1.1429$ using a uniform hypergraph/simplex gadget; Byrka, Grandoni, Rothvo\ss, and Sanit\`a~\cite{BGRS13} raised this to $36/31 \approx 1.1613$; and Vicari~\cite{Vic20} introduced the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$ (Definition~3.3) and its max-coordinate-capped variant $\mathrm{SI}_{d, s, \delta}$ (Definition~3.6), proving $\OPT_{\BCRp} = \OPT_{\HYP} = \OPT_{\mathrm{Steiner}} = 2sd$ (Theorem~3.4) and establishing the standing asymptotic lower bound $6/5 = 1.2$ via an analytical upper bound on $\OPT_{\BCR}(\mathrm{SI}_{d, s})$ (while computational studies on small metric instances~\cite{BVGMG24} remained well below $6/5$). Meanwhile, on \emph{quasi-bipartite} graphs (where Steiner vertices form an independent set), Goemans, Olver, Rothvo\ss, and Zenklusen~\cite{GORZ12} proved $\gamma(\BCR_{\mathrm{qb}}) \le 73/60 = 1.21666\ldots$ (see also~\cite{CDV11,FKOS16}). Because $6/5 = 1.2 < 73/60$, it remained unknown whether $\gamma(\BCR)$ on general graphs even exceeds the quasi-bipartite regime.
 
-In this paper we show that the full power of Vicari's two-layer simplex family $\mathrm{SI}_{d, s}$ was substantially underestimated by the $6/5$ analytical bound: by passing to partition-profile truncations $G_{D, k}$ of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$, discovering an exact factorial-free combinatorial orbit-ratio reduction $(k-1)|\phi| = m(\phi)|\xi|$ for primal multi-commodity flow certification, and deriving an exact-integer weak-duality certifier for the $k \to \infty$ sparse limit program $\SimpEmb_\infty(D)$, we prove with zero floating-point arithmetic that Vicari's simplex family shatters \emph{both} $6/5$ (already at $k = 20$) and the quasi-bipartite ceiling $73/60$, reaching $\ge 1.21802768$ on explicit finite graphs and $\ge 1.22291124$ asymptotically at $D = 28$.
+In this paper we show that the full power of Vicari's two-layer simplex family $\mathrm{SI}_{d, s}$ was substantially underestimated by the $6/5$ analytical bound: by passing to partition-profile truncations $G_{D, k}$ of the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$, deriving an exact factorial-free combinatorial orbit-ratio reduction $(k-1)|\phi| = m(\phi)|\xi|$ for primal multi-commodity flow certification, and constructing an exact-integer weak-duality certifier for the $k \to \infty$ sparse limit program $\SimpEmb_\infty(D)$, we prove in exact rational arithmetic that Vicari's simplex family surpasses \emph{both} $6/5$ (already at $k = 20$) and the quasi-bipartite ceiling $73/60$, reaching $\ge 1.21802768$ on explicit finite graphs and $\ge 1.22291124$ asymptotically at $D = 28$.
 
 \begin{table}[t]
 \centering
@@ -78,11 +78,11 @@ In this paper we show that the full power of Vicari's two-layer simplex family $
 \toprule
 Reference & Class & Bound & Type \\
 \midrule
-Goemans / Skutella (1996) & General (MST-opt) & $\ge 8/7 \approx 1.1429$ & Proved lower bound \\
+Goemans / Skutella (1996)~\cite{CDV11,BGRS13} & General (MST-opt) & $\ge 8/7 \approx 1.1429$ & Proved lower bound \\
 Byrka--Grandoni--Rothvo\ss--Sanit\`a (2013)~\cite{BGRS13} & General (MST-opt) & $\ge 36/31 \approx 1.1613$ & Proved lower bound \\
 Vicari (2020)~\cite{Vic20} ($\mathrm{SI}_{d, s}$) & General (MST-opt) & $\ge 6/5 = 1.2000$ & Proved asymptotic LB \\
-\textbf{This work ($G_{8, 200}$, Lean 4.36.0 cert.)} & \textbf{General (MST-opt)} & $\mathbf{> 1.203728}$ & \textbf{Finite exact-$\Q$ / Lean cert.} \\
-\textbf{This work ($G_{20, 2000}$, zero-float $\Q$)} & \textbf{General (MST-opt)} & $\mathbf{\ge 1.218027}$ & \textbf{Finite exact-$\Q$ LB ($> 73/60$)} \\
+\textbf{This work ($G_{8, 200}$)} & \textbf{General (MST-opt)} & $\mathbf{> 1.203728}$ & \textbf{Finite exact-$\Q$ (Lean-checked orbit cert.)} \\
+\textbf{This work ($G_{20, 2000}$)} & \textbf{General (MST-opt)} & $\mathbf{\ge 1.218027}$ & \textbf{Finite exact-$\Q$ LB ($> 73/60$)} \\
 \textbf{This work ($D = 28$, exact-$\Q$ dual LP)} & \textbf{General (MST-opt)} & $\mathbf{\ge 1.222911}$ & \textbf{Proved asymptotic LB (exact-$\Q$ dual)} \\
 \midrule
 Goemans--Olver--Rothvo\ss--Zenklusen (2012)~\cite{GORZ12} & Quasi-bipartite & $\le 73/60 \approx 1.2167$ & Proved upper bound \\
@@ -96,9 +96,9 @@ Paschmanns--Traub (2026)~\cite{PT26} & General & $\le 1.898$ & Proved upper boun
 
 \subsection{Our Contributions}
 
-Working on partition-profile truncations $G_{D, k}$ of Vicari's~\cite{Vic20} two-layer integer simplex lattice $\mathrm{SI}_{k-1, D}$ (Definitions~3.3 and~3.6, scaled by $1/(2D)$), we establish four zero-float theorems together with a numerical continuum extrapolation:
+Working on partition-profile truncations $G_{D, k}$ of the metric closure of Vicari's~\cite{Vic20} two-layer integer simplex lattice $\frac{1}{2D}\mathrm{SI}_{k-1, D}$ (Definitions~3.3 and~3.6), we establish four exact rational theorems together with a numerical continuum extrapolation:
 
-\begin{theorem}[Exact Universal Lower Bound for Above-Simplex Clouds; extending Vicari~\cite{Vic20}, Thm.~3.4]\label{thm:universal}
+\begin{theorem}[Universal Lower Bound for Above-Simplex Clouds; adapted from~\cite{CDV11,Vic20}]\label{thm:universal}
 For every finite above-simplex point cloud $V \supseteq \{e_1, \dots, e_k\} \subset \R_{\ge 0}^k$ (satisfying $\sum_{i=1}^k z_i(v) \ge 1$ for all $v \in V$) equipped with the $\ell_1$-half metric $c(u, v) = \frac{1}{2}\|z(u) - z(v)\|_1$,
 \begin{align*}
 \OPT_{\BCRpone}(V, R, c) &\;=\; \OPT_{\BCRptwo}(V, R, c) \;=\; \OPT_{\HYP}(V, R, c) \\
@@ -107,8 +107,8 @@ For every finite above-simplex point cloud $V \supseteq \{e_1, \dots, e_k\} \sub
 In particular, every instance $G_{D, k}$ (and every full instance $\mathrm{SI}_{k-1, D}$) is MST-optimal.
 \end{theorem}
 
-\begin{theorem}[Finite Zero-Float Breaking of $6/5$ and $73/60$]\label{thm:finite}
-There exist explicit finite metric instances $G_{D, k}$ (each an induced metric subinstance of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$) with bundled, independently audited zero-float exact rational ($\Q$) primal multi-commodity flow certificates proving:
+\begin{theorem}[Finite Exact-$\Q$ Lower Bounds Exceeding $6/5$ and $73/60$]\label{thm:finite}
+There exist explicit finite metric instances $G_{D, k}$ (each an induced metric subinstance of the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$) with bundled exact rational ($\Q$) primal multi-commodity flow certificates (verified by the standalone script \texttt{independent\_audit.py}) proving:
 \begin{enumerate}
     \item \emph{Small terminal count ($k = 20$ suffices):} $\OPT_{\mathrm{Steiner}}(G_{18, 20}) / \OPT_{\BCR}(G_{18, 20}) \ge 1.20017426 > 6/5$ with only $k = 20$ terminals ($\OPT = 19$).
     \item \emph{Breaking the quasi-bipartite ceiling $73/60$:} On $G_{16, 10000}$ and $G_{20, 2000}$,
@@ -120,12 +120,12 @@ There exist explicit finite metric instances $G_{D, k}$ (each an induced metric 
 The exact same lower bounds hold on Vicari's uncapped Definition~3.3 instances $\mathrm{SI}_{k-1, D}$.
 \end{theorem}
 
-\begin{theorem}[Machine-Checked Orbit-Compressed Certificate on $G_{8, 200}$]\label{thm:lean}
+\begin{theorem}[Orbit-Compressed Certificate on $G_{8, 200}$ (Lean-Checked Arithmetic)]\label{thm:lean}
 On the concrete finite instance $G_{8, 200}$ ($k = 200$, $\OPT = 199$),
 \[
 \frac{\OPT_{\mathrm{Steiner}}(G_{8, 200})}{\OPT_{\BCR}(G_{8, 200})} \;\ge\; \frac{1{,}592{,}000{,}000}{1{,}322{,}557{,}310} \;=\; \frac{159{,}200{,}000}{132{,}255{,}731} \;>\; \frac{12037}{10000} \;>\; \frac{6}{5}.
 \]
-A standalone 768-line \textsc{Lean 4.36.0} file (\texttt{BCRGapBreakthrough.lean}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero Mathlib imports, zero custom axioms, and zero compiler warnings kernel-checks the algebraic potential identity, the 3-line integer capacity cancellation, and the complete orbit-compressed multi-commodity flow certificate for $G_{8, 200}$ (bundled into a single master conjunction theorem), while the finite-graph, Steiner-tree, max-flow/min-cut, and $S_{k-1}/S_{k-2}$ orbit-lifting bridges are proved in Sections~3--4 and concretely audited in \texttt{independent\_audit.py}.
+A standalone 768-line \textsc{Lean 4.36.0} file (\texttt{BCRGapBreakthrough.lean}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero Mathlib imports, zero custom axioms, and zero compiler warnings kernel-checks the algebraic potential identity, the 3-line integer capacity cancellation, and the complete orbit-compressed multi-commodity flow certificate for $G_{8, 200}$ (bundled into a single master conjunction theorem), while the finite-graph, Steiner-tree, max-flow/min-cut, and $S_{k-1}/S_{k-2}$ orbit-lifting bridges are proved in Sections~3--4 and concretely verified by the standalone script \texttt{independent\_audit.py}.
 \end{theorem}
 
 \begin{corollary}[Strict Separation Between General and Quasi-Bipartite $\BCR$]\label{cor:qb}
@@ -133,7 +133,7 @@ The integrality gap of $\BCR$ on general (and even MST-optimal) metric graphs is
 \[
 \gamma(\BCR_{\mathrm{qb}}) \;\le\; \frac{73}{60} \;<\; 1.21802768 \;\le\; \gamma(\BCR_{\mathrm{MST\text{-}opt}}) \;\le\; \gamma(\BCR).
 \]
-Furthermore, by Theorem~\ref{thm:universal} and Theorem~\ref{thm:finite}, the relaxation ratios $\OPT_{\BCRpone}/\OPT_{\BCR}$, $\OPT_{\BCRptwo}/\OPT_{\BCR}$, $\OPT_{\HYP}/\OPT_{\BCR}$, and $\OPT_{\SimpEmbtwo}/\OPT_{\SimpEmb}$ all exceed $1.21802768$ via zero-float finite-graph certificates (and $\ge 1.22291124$ asymptotically via Theorem~\ref{thm:asymp}).
+Furthermore, by Theorem~\ref{thm:universal} and Theorem~\ref{thm:finite}, the relaxation ratios $\OPT_{\BCRpone}/\OPT_{\BCR}$, $\OPT_{\BCRptwo}/\OPT_{\BCR}$, $\OPT_{\HYP}/\OPT_{\BCR}$, and $\OPT_{\SimpEmbtwo}/\OPT_{\SimpEmb}$ all exceed $1.21802768$ via exact rational finite-graph certificates (and $\ge 1.22291124$ asymptotically via Theorem~\ref{thm:asymp}).
 \end{corollary}
 
 \begin{theorem}[Exact Asymptotic Compactness and Certified Dual Lower Bounds for $\SimpEmb_\infty(D)$]\label{thm:asymp}
@@ -146,7 +146,7 @@ For every integer $D \ge 2$ and profile cap $(m_{\max}, \ell_{\max})$, let $\lam
 In particular:
 \begin{enumerate}
     \item With full profile caps $(m_{\max} = D - 1, \ell_{\max} = D + 1)$, solving $\SimpEmb_\infty(D)$ in exact rational arithmetic for $D \in \{2, 3, 4, 5, 6\}$ recovers $1/\lambda^*_\infty(D) \in \{8/7, 36/31, 32/27, 1750/1469, 360/301\}$.
-    \item Zero-float exact-integer weak-duality certificates (\texttt{sparse\_partition\_simplex\_lp.py --certify-limit}) rigorously prove:
+    \item Exact-integer weak-duality certificates (\texttt{sparse\_partition\_simplex\_lp.py --certify-limit}) rigorously prove:
     \begin{align*}
     D = 15\;(m_{\max}{=}14,\,\ell_{\max}{=}16,\,|\mathcal{P}|{=}405):\quad
     \frac{1}{\lambda^*_\infty(15)} &\;\ge\; \frac{6{,}000{,}000{,}000{,}000}{4{,}927{,}245{,}716{,}141} \;\ge\; 1.21771885 \;>\; \frac{73}{60}, \\
@@ -158,7 +158,7 @@ In particular:
 \end{theorem}
 
 \begin{remark}[Non-Certified Numerical Asymptotic Exploration]\label{rem:numerical}
-Strictly outside our zero-float exact theorems above, we also solved $\SimpEmb_\infty(D)$ numerically for intermediate values $D \in \{7, 8, 10, 12, 14, 16, 18, 20, 22, 24\}$ using floating-point interior-point optimization (\textsc{HiGHS}), observing $6/5$ crossed at $D = 7$ ($1.20203769$) and $73/60$ crossed at $D = 15$--$16$, with Richardson extrapolation over $D \in \{8, 10, \dots, 22\}$ predicting a continuum partition-simplex limit of $\approx 1.2325$ (Table~\ref{tab:asymp}, Part~B). Only the exact-$\Q$ rows in Part~A ($D \in \{2, \dots, 6, 15, 28\}$) are part of our rigorous Theorem~\ref{thm:asymp}; Part~B and the continuum extrapolation are treated strictly as computational evidence.
+Strictly outside our exact rational theorems above, we also solved $\SimpEmb_\infty(D)$ numerically for intermediate values $D \in \{7, 8, 10, 12, 14, 16, 18, 20, 22, 24\}$ using floating-point interior-point optimization (\textsc{HiGHS}), observing $6/5$ crossed at $D = 7$ ($1.20203769$) and $73/60$ crossed at $D = 15$--$16$, with Richardson extrapolation over $D \in \{8, 10, \dots, 22\}$ predicting a continuum partition-simplex limit of $\approx 1.2325$ (Table~\ref{tab:asymp}, Part~B). Only the exact-$\Q$ rows in Part~A ($D \in \{2, \dots, 6, 15, 28\}$) are part of our rigorous Theorem~\ref{thm:asymp}; Part~B and the continuum extrapolation are treated strictly as computational evidence.
 \end{remark}
 
 \section{Preliminaries and Stronger Relaxations}
@@ -177,9 +177,9 @@ Besides $\BCR$~\eqref{eq:bcr}, several stronger relaxations play key roles in St
 
 \section{Partition-Profile Truncations of Vicari's Two-Layer Simplex Lattice and Universal Lower Bound}
 
-Robert Vicari~\cite{Vic20} (Definition~3.3) introduced the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$ consisting of all integer points in $\Z_{\ge 0}^{d+1}$ of coordinate sum $s$ or $s + 1$ together with the $d + 1$ scaled unit terminals $s e_1, \dots, s e_{d+1}$ under the $\ell_1$ metric, along with the max-coordinate-capped variant $\mathrm{SI}_{d, s, \delta}$ (Definition~3.6). Setting $k = d + 1$, $D = s$, scaling all coordinates and edge costs by $1/(2D)$ (so that every terminal pair has unit distance $c(e_i, e_j) = 1$), and restricting Steiner vertices by partition-profile caps $(m_{\max}, \ell_{\max})$ yields our finite working instances $G_{D, k}$:
+Robert Vicari~\cite{Vic20} (Definition~3.3) introduced the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$, whose vertices are integer points in $\Z_{\ge 0}^{d+1}$ of coordinate sum $s$ or $s + 1$ (keeping upper-layer points with $\max_i v_i \le s$) joined only between $\ell_1$-distance-$1$ pairs, along with the max-coordinate-capped variant $\mathrm{SI}_{d, s, \delta}$ (Definition~3.6, capping upper-layer points at $\max_i v_i \le s - \delta$ and restricting terminal edges to points satisfying $v_i = s - \delta$). Setting $k = d + 1$, $D = s$, scaling all coordinates and edge costs by $1/(2D)$ (so that every terminal pair has unit distance $c(e_i, e_j) = 1$), passing to the induced metric closure, and restricting Steiner vertices by partition-profile caps $(m_{\max}, \ell_{\max})$ with $m_{\max} \le D - 1$ yields our finite working instances $G_{D, k}$:
 
-\begin{definition}[Partition-Profile Truncation $G_{D, k}$ of Vicari's $\frac{1}{2D}\mathrm{SI}_{k-1, D}$]\label{def:gdk}
+\begin{definition}[Partition-Profile Metric Truncation $G_{D, k}$ of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$]\label{def:gdk}
 Fix integers $D \ge 2$, $k \ge 2$, $m_{\max} \in \{1, \dots, D - 1\}$, and $\ell_{\max} \in \{2, \dots, \min(k, D + 1)\}$. Let $\mathcal{P}(s; m_{\max}, \ell_{\max})$ denote the set of integer partitions $p = (p_1 \ge \dots \ge p_\ell \ge 1)$ of sum $\sum_j p_j = s$ with $p_1 \le m_{\max}$ and $\ell \le \ell_{\max}$. Define the vertex set $V_{D, k} = R \cup S_0 \cup S_1 \subset (\frac{1}{D}\Z_{\ge 0})^k$ by:
 \begin{align*}
 R &\;=\; \{e_1, \dots, e_k\} \qquad (\text{scaled integer vectors } Z(e_i) = D e_i), \\
@@ -192,11 +192,11 @@ c(u, v) \;:=\; \frac{1}{2}\|z(u) - z(v)\|_1 \;=\; \frac{1}{2D}\sum_{i=1}^k |Z_i(
 \]
 \end{definition}
 
-When $m_{\max} = D - 1$ and $\ell_{\max} = \min(k, D + 1)$, $G_{D, k}$ coincides identically with Vicari's $\mathrm{SI}_{k-1, D}$ scaled by $1/(2D)$ (with $\ell_{\max} = \min(k, D + 1)$ and $m_{\max} = \delta$, it coincides with $\frac{1}{2D}\mathrm{SI}_{k-1, D, \delta}$ of~\cite{Vic20}, Definition~3.6). For any caps $(m_{\max}, \ell_{\max})$, $G_{D, k}$ is an induced metric subinstance of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$ on the same terminal set $R$ with identical metric Steiner optimum $k - 1$: consequently, \emph{every feasible primal multi-commodity flow on $G_{D, k}$ embeds with zero modification into $\frac{1}{2D}\mathrm{SI}_{k-1, D}$ and certifies the exact same lower bound on Vicari's full Definition~3.3 instance $\mathrm{SI}_{k-1, D}$}.
+Note the precise relationship to~\cite{Vic20}: Vicari's $\mathrm{SI}_{k-1, D}$ (Definition~3.3) keeps upper-layer points with $\max_i v_i \le D$ and joins only $\ell_1$-distance-$1$ pairs, whereas $G_{D, k}$ caps coordinates at $m_{\max} \le D - 1$ and takes the induced metric closure (including direct terminal edges at exact $\ell_1$-metric distance). Similarly, Vicari's capped variant $\mathrm{SI}_{k-1, D, \delta}$ (Definition~3.6) caps upper-layer points at $\max_i v_i \le D - \delta$ (so $m_{\max} = D - \delta$) and restricts terminal edges to points satisfying $v_i = D - \delta$, whereas our capped metric family retains all direct metric-closure terminal edges. Therefore, for any caps $(m_{\max}, \ell_{\max})$, $G_{D, k}$ is an induced metric subinstance of the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$ ($\BCR$-equivalent to the corresponding capped subgraph, rather than identical as a sparse graph) on the same terminal set $R$ with identical metric Steiner optimum $k - 1$: consequently, \emph{every feasible primal multi-commodity flow on $G_{D, k}$ embeds into the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$ and certifies the exact same lower bound on Vicari's full Definition~3.3 instance $\mathrm{SI}_{k-1, D}$}.
 
 Because $c$ is a scaled $\ell_1$ norm, $(V_{D, k}, c)$ is automatically a finite metric space, with $c(e_i, e_j) = 1$ for all $i \neq j$, so the terminal MST has cost $k - 1$. Crucially, the active lattice edges between $S_0$ and $S_1$ (the Type-$S$ arcs in Section~4) are \emph{Steiner--Steiner edges}, so $G_{D, k}$ is \emph{not} quasi-bipartite; this non-quasi-bipartite two-layer Steiner--Steiner coupling is precisely what enables $\BCR$ to break the quasi-bipartite upper bound $73/60$ of~\cite{GORZ12}.
 
-Vicari~\cite{Vic20} (Theorem~3.4) proved $\OPT_{\BCRp}(\mathrm{SI}_{d, s}) = \OPT_{\HYP}(\mathrm{SI}_{d, s}) = \OPT_{\mathrm{Steiner}}(\mathrm{SI}_{d, s}) = 2sd$ via the $\SimpEmbtwo$ duality of~\cite{CDV11}. We give a self-contained five-line direct potential proof avoiding $\SimpEmbtwo$ duality that extends Theorem~3.4 of~\cite{Vic20} to arbitrary above-simplex point clouds and explicitly distinguishes $\BCRpone$ from $\BCRptwo$:
+Vicari~\cite{Vic20} (Theorem~3.4) proved $\OPT_{\BCRp}(\mathrm{SI}_{d, s}) = \OPT_{\HYP}(\mathrm{SI}_{d, s}) = \OPT_{\mathrm{Steiner}}(\mathrm{SI}_{d, s}) = 2sd$ via the $\SimpEmbtwo$ duality of~\cite{CDV11}. Adapting the standard charging/potential argument of~\cite{CDV11,Vic20} directly to our capped metric family $G_{D, k}$ (and arbitrary above-simplex point clouds) yields a short self-contained dual-potential proof that also distinguishes $\BCRpone$ from $\BCRptwo$:
 
 \begin{proof}[Proof of Theorem~\ref{thm:universal}]
 Define the vertex potential $\pi(v) := \frac{1}{2}\big(\sum_{i=1}^k z_i(v) - 1\big)$. By the above-simplex hypothesis, $\pi(v) \ge 0$ for all $v \in V$ and $\pi(e_i) = 0$ for every terminal $e_i \in R$. For any two real numbers $a, b$, the identity $|b - a| = 2(b - a)_+ + a - b$ holds identically. Summing over coordinates $i = 1, \dots, k$ and dividing by $2$ yields, for every directed arc $(u, v)$,
@@ -253,42 +253,42 @@ Any rational assignment $(X_\xi, F_\phi) \in \Q_{\ge 0}$ satisfying:
     \item $(k - 1) F_\phi \le m(\phi) X_\xi$ for every $S_{k-2}$-suborbit $\phi \subseteq \xi$, and
     \item $\sum_{\phi:\,\mathrm{src}(\phi) = \omega} F_\phi - \sum_{\phi:\,\mathrm{dst}(\phi) = \omega} F_\phi = \mathbf{1}_{\omega = ((D), 0, D)} - \mathbf{1}_{\omega = ((D), D, 0)}$ for every $S_{k-2}$-vertex-orbit $\omega$,
 \end{enumerate}
-lifts symmetrically (via $x_{uv} := X_\xi / |\xi|$ and $f^{(t)}_{uv} := F_\phi / |\phi|$ after transposing $1 \leftrightarrow t$) to an exact feasible multi-commodity flow on $G_{D, k}$ (and hence also on $\frac{1}{2D}\mathrm{SI}_{k-1, D}$) of exact cost $\sum_\xi c(\xi) X_\xi$, proving $\OPT_{\BCR}(G_{D, k}) \le \sum_\xi c(\xi) X_\xi$.
+lifts symmetrically (via $x_{uv} := X_\xi / |\xi|$ and $f^{(t)}_{uv} := F_\phi / |\phi|$ after transposing $1 \leftrightarrow t$) to an exact feasible multi-commodity flow on $G_{D, k}$ (and hence also on the metric closure of $\frac{1}{2D}\mathrm{SI}_{k-1, D}$) of exact cost $\sum_\xi c(\xi) X_\xi$, proving $\OPT_{\BCR}(G_{D, k}) \le \sum_\xi c(\xi) X_\xi$.
 \end{corollary}
 
-\section{Zero-Float Finite-Graph Certificates and Asymptotic Scaling}
+\section{Exact Rational Finite-Graph Certificates and Asymptotic Scaling}
 
-To obtain 100\% zero-float rational certificates from numerical interior-point solutions $(F^{\mathrm{flt}}_\phi)$, we construct a maximum-weight spanning forest $T$ on the active support of $F^{\mathrm{flt}}$ over the $S_{k-2}$-vertex-orbit graph, round all non-tree chord flows $F_\phi$ ($\phi \notin T$) to exact rationals with common denominator $M$, and solve uniquely in exact $\Q$ arithmetic (via leaf peeling on $T$) for the tree flows $F_\phi$ ($\phi \in T$). Whenever all tree flows remain nonnegative, we set $X_\xi := \max_{\phi \subseteq \xi} \frac{k - 1}{m(\phi)} F_\phi \in \Q_{\ge 0}$ and verify every inequality of Corollary~\ref{cor:cert} in exact Python \texttt{fractions.Fraction} arithmetic.
+To obtain exact rational certificates from numerical interior-point solutions $(F^{\mathrm{flt}}_\phi)$, we construct a maximum-weight spanning forest $T$ on the active support of $F^{\mathrm{flt}}$ over the $S_{k-2}$-vertex-orbit graph, round all non-tree chord flows $F_\phi$ ($\phi \notin T$) to exact rationals with common denominator $M$, and solve uniquely in exact $\Q$ arithmetic (via leaf peeling on $T$) for the tree flows $F_\phi$ ($\phi \in T$). Whenever all tree flows remain nonnegative, we set $X_\xi := \max_{\phi \subseteq \xi} \frac{k - 1}{m(\phi)} F_\phi \in \Q_{\ge 0}$ and verify every inequality of Corollary~\ref{cor:cert} in exact Python \texttt{fractions.Fraction} arithmetic.
 
 \begin{table}[t]
 \centering
-\caption{Zero-float exact rational ($\Q$) primal multi-commodity flow certificates on finite instances $G_{D, k}$. All bundled upper bounds on $\OPT_{\BCR}$ are rounded up and all bundled gap lower bounds are strictly floor-truncated.}
+\caption{Exact rational ($\Q$) primal multi-commodity flow certificates on finite instances $G_{D, k}$. All bundled upper bounds on $\OPT_{\BCR}$ are rounded up and all bundled gap lower bounds are strictly floor-truncated.}
 \label{tab:finite}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccl@{}}
 \toprule
 Instance $(D, k)$ & Cap & $\OPT$ & Active $|\mathcal{P}|$ & Exact $\OPT_{\BCR} \le$ & Certified Gap $\ge$ & Status \\
 \midrule
-$\mathbf{(18, 20)}$ & $\mathbf{m_{\max}{=}10, \ell_{\max}{=}7}$ & $\mathbf{19}$ & $\mathbf{441}$ & $\mathbf{15.831035}$ & $\mathbf{1.20017426}$ & \textbf{Audited; $k = 20$ ($> 6/5$)} \\
-$(16, 21)$ & $m_{\max}{=}9$ & $20$ & $454$ & $16.659809$ & $1.20049405$ & Zero-float $\Q$ \\
-$(14, 22)$ & $m_{\max}{=}8$ & $21$ & $255$ & $17.494417$ & $1.20038303$ & Zero-float $\Q$ \\
-$(12, 24)$ & $m_{\max}{=}7$ & $23$ & $143$ & $19.164730$ & $1.20012133$ & Zero-float $\Q$ \\
-$(10, 30)$ & $m_{\max}{=}6$ & $29$ & $76$ & $24.162902$ & $1.20018699$ & Zero-float $\Q$ \\
-$(8, 60)$ & $m_{\max}{=}5$ & $59$ & $42$ & $49.146637$ & $1.20048906$ & Zero-float $\Q$ \\
-$(7, 200)$ & $m_{\max}{=}4$ & $199$ & $27$ & $165.778092$ & $1.20039987$ & Bundled \& audited \\
-$(8, 100)$ & $m_{\max}{=}5$ & $99$ & $42$ & $82.332608$ & $1.20243975$ & Bundled \& audited \\
-$\mathbf{(8, 200)}$ & $\mathbf{m_{\max}{=}5}$ & $\mathbf{199}$ & $\mathbf{42}$ & $\mathbf{165.319664}$ & $\mathbf{1.20372855}$ & \textbf{Lean 4.36.0 cert. + audited} \\
-$(12, 1000)$ & $m_{\max}{=}7$ & $999$ & $143$ & $823.040934$ & $1.21379140$ & Zero-float $\Q$ \\
-$(14, 5000)$ & $m_{\max}{=}8$ & $4999$ & $255$ & $4111.210249$ & $1.21594361$ & Zero-float $\Q$ \\
-$\mathbf{(16, 10000)}$ & $\mathbf{m_{\max}{=}9}$ & $\mathbf{9999}$ & $\mathbf{454}$ & $\mathbf{8215.786640}$ & $\mathbf{1.21704718}$ & \textbf{Audited ($> 73/60$)} \\
-$(18, 2000)$ & $m_{\max}{=}10, \ell_{\max}{=}7$ & $1999$ & $441$ & $1641.861048$ & $1.21752080$ & Zero-float $\Q$ ($> 73/60$) \\
-$\mathbf{(20, 2000)}$ & $\mathbf{m_{\max}{=}11, \ell_{\max}{=}7}$ & $\mathbf{1999}$ & $\mathbf{647}$ & $\mathbf{1641.177809}$ & $\mathbf{1.21802768}$ & \textbf{Audited record ($> 73/60$)} \\
+$\mathbf{(18, 20)}$ & $\mathbf{m_{\max}{=}10, \ell_{\max}{=}7}$ & $\mathbf{19}$ & $\mathbf{441}$ & $\mathbf{15.831035}$ & $\mathbf{1.20017426}$ & \textbf{Bundled \& verified; $k = 20$ ($> 6/5$)} \\
+$(16, 21)$ & $m_{\max}{=}9$ & $20$ & $454$ & $16.659809$ & $1.20049405$ & Exact $\Q$ \\
+$(14, 22)$ & $m_{\max}{=}8$ & $21$ & $255$ & $17.494417$ & $1.20038303$ & Exact $\Q$ \\
+$(12, 24)$ & $m_{\max}{=}7$ & $23$ & $143$ & $19.164730$ & $1.20012133$ & Exact $\Q$ \\
+$(10, 30)$ & $m_{\max}{=}6$ & $29$ & $76$ & $24.162902$ & $1.20018699$ & Exact $\Q$ \\
+$(8, 60)$ & $m_{\max}{=}5$ & $59$ & $42$ & $49.146637$ & $1.20048906$ & Exact $\Q$ \\
+$(7, 200)$ & $m_{\max}{=}4$ & $199$ & $27$ & $165.778092$ & $1.20039987$ & Bundled \& verified \\
+$(8, 100)$ & $m_{\max}{=}5$ & $99$ & $42$ & $82.332608$ & $1.20243975$ & Bundled \& verified \\
+$\mathbf{(8, 200)}$ & $\mathbf{m_{\max}{=}5}$ & $\mathbf{199}$ & $\mathbf{42}$ & $\mathbf{165.319664}$ & $\mathbf{1.20372855}$ & \textbf{Lean-checked orbit cert. + verified} \\
+$(12, 1000)$ & $m_{\max}{=}7$ & $999$ & $143$ & $823.040934$ & $1.21379140$ & Exact $\Q$ \\
+$(14, 5000)$ & $m_{\max}{=}8$ & $4999$ & $255$ & $4111.210249$ & $1.21594361$ & Exact $\Q$ \\
+$\mathbf{(16, 10000)}$ & $\mathbf{m_{\max}{=}9}$ & $\mathbf{9999}$ & $\mathbf{454}$ & $\mathbf{8215.786640}$ & $\mathbf{1.21704718}$ & \textbf{Bundled \& verified ($> 73/60$)} \\
+$(18, 2000)$ & $m_{\max}{=}10, \ell_{\max}{=}7$ & $1999$ & $441$ & $1641.861048$ & $1.21752080$ & Exact $\Q$ ($> 73/60$) \\
+$\mathbf{(20, 2000)}$ & $\mathbf{m_{\max}{=}11, \ell_{\max}{=}7}$ & $\mathbf{1999}$ & $\mathbf{647}$ & $\mathbf{1641.177809}$ & $\mathbf{1.21802768}$ & \textbf{Bundled \& verified record ($> 73/60$)} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Table~\ref{tab:finite} summarizes our certified finite graphs (for $G_{8, 200}$, the pre-rounding exact-$\Q$ certificate achieves cost $\le 165.319662$ and gap $\ge 1.20372857$, while the integer $S_X = 100$ rounding checked in Lean~4 yields exact cost $\frac{132{,}255{,}731}{800{,}000} = 165.31966375 \le 165.319664$ and gap $\frac{159{,}200{,}000}{132{,}255{,}731} = 1.2037285552\ldots \ge 1.20372855 > 12037/10000$). Notice two striking milestones: first, $G_{18, 20}$ breaks $6/5$ with only $20$ terminals; second, $G_{16, 10000}$ ($\ge 1.21704718$) and $G_{20, 2000}$ ($\ge 1.21802768$)---all six headline certificates bundled in \texttt{certs/} and independently audited from scratch---decisively exceed the quasi-bipartite ceiling $73/60 = 1.216666\ldots$, proving Theorem~\ref{thm:finite} and Corollary~\ref{cor:qb}.
+Table~\ref{tab:finite} summarizes our certified finite graphs (for $G_{8, 200}$, the pre-rounding exact-$\Q$ certificate achieves cost $\le 165.319662$ and gap $\ge 1.20372857$, while the integer $S_X = 100$ rounding checked in Lean~4 yields exact cost $\frac{132{,}255{,}731}{800{,}000} = 165.31966375 \le 165.319664$ and gap $\frac{159{,}200{,}000}{132{,}255{,}731} = 1.2037285552\ldots \ge 1.20372855 > 12037/10000$). Notice two striking milestones: first, $G_{18, 20}$ breaks $6/5$ with only $20$ terminals; second, $G_{16, 10000}$ ($\ge 1.21704718$) and $G_{20, 2000}$ ($\ge 1.21802768$)---all six headline certificates bundled in \texttt{certs/} and verified from scratch by the standalone script \texttt{independent\_audit.py}---decisively exceed the quasi-bipartite ceiling $73/60 = 1.216666\ldots$, proving Theorem~\ref{thm:finite} and Corollary~\ref{cor:qb}.
 
 \subsection{Water-Filling Normalization, Asymptotic Compactness, and Exact-$\Q$ Dual Certification}
 
@@ -355,9 +355,9 @@ $16$ & $526$ & $0.82068099$ & $1.21850024$ & & & & \\
 }
 \end{table}
 
-\section{Machine-Checked Verification in Lean 4.36.0 and Hostile Audit}
+\section{Verification in Lean 4.36.0 and Standalone Rational Audit}
 
-To eliminate any possibility of floating-point artifacts, combinatorial counting bugs, or hidden LP assumptions, we verified the results along three completely independent axes (all verification artifacts and bundled certificates are archived at \url{https://github.com/jagritvats/steiner-bcr-gap}):
+To eliminate floating-point artifacts, combinatorial counting bugs, or hidden LP assumptions, we verified the results along three complementary axes (all verification artifacts and bundled certificates are archived at \url{https://github.com/jagritvats/steiner-bcr-gap}):
 
 \paragraph{1. Standalone Lean 4.36.0 Kernel Check (\texttt{BCRGapBreakthrough.lean}).}
 In 768 lines of pure \textsc{Lean 4.36.0} with \emph{no Mathlib imports}, \emph{no} \texttt{sorry}, \emph{no} \texttt{native\_decide}, \emph{no} custom axioms, and \emph{no} recursion-depth overrides, we kernel-check the algebraic potential identity, the 3-line integer capacity cancellation, and the complete concrete orbit-compressed multi-commodity flow certificate for $G_{8, 200}$ ($D = 8$, $k = 200$, $m_{\max} = 5$, $42$ profiles, $360$ active of $396$ total $S_{k-2}$-vertex-orbits, $250$ active $X$-orbits, $456$ active $F$-orbits, scaling $M = 5000, S_X = 100$). Table lookups use $O(\log n)$-depth binary decision trees and flow conservation uses an error-propagating binary-tree accumulator (\texttt{SparseTree}, verified to uniform depth by \texttt{SparseTree.isDepth} with zero silent fallbacks). Compiling with \texttt{lean} exits with code $0$ and zero warnings, kernel-checking:
@@ -366,18 +366,18 @@ In 768 lines of pure \textsc{Lean 4.36.0} with \emph{no Mathlib imports}, \emph{
     \item \texttt{capacity\_orbit\_reduction}: the 3-line integer cancellation step of Lemma~\ref{lem:orbit_ratio} (axioms: \texttt{[propext, Quot.sound]});
     \item \texttt{gc3\_master\_bcr\_gap\_certificate}: a single master conjunction theorem bundling \emph{all ten} boolean certificate checkers---\texttt{checkProfilesAboveSimplex}, strict key distinctness across \texttt{profAt}, \texttt{v8At}, \texttt{xAt}, and \texttt{fAt}, exact root/target endpoint identities (\texttt{v8At root\_v8\_id == (0, 0, D\_param)} and \texttt{v8At t1\_v8\_id == (0, D\_param, 0)}), direction-bit bounds (\texttt{xo.dir <= 1}), exact $\ell_1$-half orbit costs, orbit-ratio multiplicities and per-arc capacities, and exact integer flow conservation across all $360$ active $S_{k-2}$-vertex-orbits (the remaining $36$ vertex-orbits carry zero incident active arcs)---together with \texttt{totalScaledBCRCost = 1322557310}, \texttt{totalScaledOPT = 1592000000}, $6 \cdot \texttt{totalScaledBCRCost} < 5 \cdot \texttt{totalScaledOPT}$, and $12037 \cdot \texttt{totalScaledBCRCost} < 10000 \cdot \texttt{totalScaledOPT}$ (standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}; zero custom axioms). The master theorem cannot compile if any individual checker fails.
 \end{itemize}
-\emph{Explicit scope boundary:} \texttt{BCRGapBreakthrough.lean} kernel-checks the algebraic potential identity, the 3-line integer capacity cancellation, and the full $G_{8, 200}$ orbit-compressed MCF certificate. It does \emph{not} formalize finite graphs, Steiner trees, BCR cut polytopes, max-flow/min-cut equivalence, or the $S_{k-1}/S_{k-2}$ group-action orbit-lifting bridge; those mathematical steps are proved on paper in Sections~3--4 and concretely audited without orbit assumptions in \texttt{independent\_audit.py} below.
+\emph{Explicit scope boundary:} \texttt{BCRGapBreakthrough.lean} kernel-checks the algebraic potential identity, the 3-line integer capacity cancellation, and the full $G_{8, 200}$ orbit-compressed MCF certificate. It does \emph{not} formalize finite graphs, Steiner trees, BCR cut polytopes, max-flow/min-cut equivalence, or the $S_{k-1}/S_{k-2}$ group-action orbit-lifting bridge; those mathematical steps are proved on paper in Sections~3--4 and concretely verified without orbit assumptions by the standalone verification script \texttt{independent\_audit.py} below.
 
-\paragraph{2. Hostile Concrete Full-Graph \& 200-Dimensional Lifting Audit (\texttt{independent\_audit.py}).}
-An independent Python script that imports none of the certifier's orbit machinery executes three audit layers with zero floating-point operations:
+\paragraph{2. Standalone Concrete Full-Graph \& 200-Dimensional Verification (\texttt{independent\_audit.py}).}
+A standalone verification script (\texttt{independent\_audit.py}) that imports none of the solver or certifier code re-derives coordinates, metric distances, and orbit multiplicities directly from the graph definition and executes three exact rational/integer checks (without floating-point arithmetic):
 \begin{enumerate}
-    \item \emph{Exhaustive full-graph lifting with exact-integer Dreyfus--Wagner (zero orbit assumptions):} Directly enumerates every individual vertex $z \in (\frac{1}{D}\Z_{\ge 0})^k$ and every individual arc $(u, v)$ on $(D, k) \in \{(2, 3), (2, 4), (3, 4), (4, 4)\}$ ($|V| = 7, 14, 39, 75$), lifts $(X, F)$ to explicit per-arc rational variables $x[u, v]$ and $f[t, u, v]$ for every terminal $t$, and verifies every arc capacity, every vertex flow-conservation equation, exact cost equality, and 100\% exact-integer Dreyfus--Wagner $\OPT_{\mathrm{Steiner}} = k - 1$ (scaled by $2D$, zero floats and zero tolerances; 4/4 \texttt{PASS}).
-    \item \emph{Concrete 200-dimensional vertex-by-vertex audit on $G_{8, 200}$:} Directly inside \texttt{independent\_audit.py}, constructs explicit 200-dimensional integer vertices $u \in \Z_{\ge 0}^{200}$ for all $358/358$ active Steiner vertex-orbits, enumerates all concrete sparse neighbors in $G_{8, 200}$, recomputes 200-dimensional $\ell_1$-half distances from scratch, and checks exact rational capacities (both exact JSON and Lean $S_X = 100$ rounded) and exact concrete flow conservation across all $67{,}204$ concrete directed arcs (\texttt{PASS}, zero violations).
-    \item \emph{From-scratch orbit-certificate audit of all six bundled certificates:} Explicitly asserts the exact six-file set in \texttt{certs/} and independently reconstructs explicit representative vectors, exact $\ell_1$-half distances, falling-factorial orbit cardinalities, capacities, and exact flow conservation for all six self-contained JSON certificates, including $G_{18, 20}$ ($\ge 1.20017426 > 6/5$), $G_{8, 200}$ (Theorem~\ref{thm:lean}), $G_{16, 10000}$ ($\ge 1.21704718 > 73/60$), and $G_{20, 2000}$ ($\ge 1.21802768 > 73/60$; 6/6 \texttt{PASS}).
+    \item \emph{Exhaustive full-graph lifting with exact-integer Dreyfus--Wagner (zero orbit assumptions):} Directly enumerates every individual vertex $z \in (\frac{1}{D}\Z_{\ge 0})^k$ and every individual arc $(u, v)$ on $(D, k) \in \{(2, 3), (2, 4), (3, 4), (4, 4)\}$ ($|V| = 7, 14, 39, 75$), lifts $(X, F)$ to explicit per-arc rational variables $x[u, v]$ and $f[t, u, v]$ for every terminal $t$, and verifies every arc capacity, every vertex flow-conservation equation, exact cost equality, and exact-integer Dreyfus--Wagner $\OPT_{\mathrm{Steiner}} = k - 1$ (scaled by $2D$, with no tolerances; 4/4 \texttt{PASS}).
+    \item \emph{Concrete 200-dimensional vertex-by-vertex check on $G_{8, 200}$:} Directly inside \texttt{independent\_audit.py}, constructs explicit 200-dimensional integer vertices $u \in \Z_{\ge 0}^{200}$ for all $358/358$ active Steiner vertex-orbits, enumerates all concrete sparse neighbors in $G_{8, 200}$, recomputes 200-dimensional $\ell_1$-half distances from scratch, and checks exact rational capacities (both exact JSON and Lean $S_X = 100$ rounded) and exact concrete flow conservation across all $67{,}204$ concrete directed arcs (\texttt{PASS}, zero violations).
+    \item \emph{From-scratch orbit-certificate verification of all six bundled certificates:} Explicitly asserts the exact six-file set in \texttt{certs/} and re-derives explicit representative vectors, exact $\ell_1$-half distances, falling-factorial orbit cardinalities, capacities, and exact flow conservation for all six self-contained JSON certificates, including $G_{18, 20}$ ($\ge 1.20017426 > 6/5$), $G_{8, 200}$ (Theorem~\ref{thm:lean}), $G_{16, 10000}$ ($\ge 1.21704718 > 73/60$), and $G_{20, 2000}$ ($\ge 1.21802768 > 73/60$; 6/6 \texttt{PASS}).
 \end{enumerate}
 
-\paragraph{3. Zero-Float Exact-Integer Asymptotic Limit LP Dual Certifier (\texttt{sparse\_partition\_simplex\_lp.py --certify-limit}).}
-Independently builds the exact integer-coefficient matrix $A$ and integer right-hand side $b_{\mathrm{num}}$ of $\SimpEmb_\infty(D)$ (including $\lambda \le 1$), repairs the numerical \textsc{HiGHS} dual into an exact nonnegative integer vector $Y \in \Z_{\ge 0}^m$, and verifies $Y \ge 0$, $(A^\top Y)_0 \ge 10^{12}$, and $(A^\top Y)_j \ge 0$ ($j \ge 1$) from scratch in pure Python integer arithmetic, certifying $1/\lambda^*_\infty(15) \ge 1.21771885 > 73/60$ (in $< 1$s) and $1/\lambda^*_\infty(28) \ge 1.22291124$ (exact-integer verification in $0.06$s after LP solve).
+\paragraph{3. Exact-Integer Asymptotic Limit LP Dual Certifier (\texttt{sparse\_partition\_simplex\_lp.py --certify-limit}).}
+Constructs the exact integer-coefficient matrix $A$ and integer right-hand side $b_{\mathrm{num}}$ of $\SimpEmb_\infty(D)$ (including $\lambda \le 1$), repairs the numerical \textsc{HiGHS} dual into an exact nonnegative integer vector $Y \in \Z_{\ge 0}^m$, and verifies $Y \ge 0$, $(A^\top Y)_0 \ge 10^{12}$, and $(A^\top Y)_j \ge 0$ ($j \ge 1$) from scratch in pure Python integer arithmetic, certifying $1/\lambda^*_\infty(15) \ge 1.21771885 > 73/60$ (in $< 1$s) and $1/\lambda^*_\infty(28) \ge 1.22291124$ (exact-integer verification in $0.06$s after LP solve).
 
 \section{Open Problems}
 
@@ -389,7 +389,7 @@ Our results immediately sharpen several fundamental questions:
 \end{enumerate}
 
 \section*{Acknowledgments and Use of AI-Assisted Tools}
-We thank Robert Vicari for introducing the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$~\cite{Vic20} on which this work builds. Large language models were used during exploratory search, verification-script scaffolding, and \LaTeX{} drafting. Every proof, derivation, and citation was checked by the author, and all finite-graph and asymptotic bounds are independently verified by deterministic zero-float exact integer/rational arithmetic (\texttt{independent\_audit.py}, including concrete full-graph lifting, 100\% exact-integer Dreyfus--Wagner checks, the 67,204-arc concrete 200-dimensional audit on $G_{8, 200}$, and all six bundled JSON certificates; plus \texttt{sparse\_partition\_simplex\_lp.py --certify-limit} certifying $D \in \{2, \dots, 6, 15, 28\}$) and pure-core \textsc{Lean 4.36.0} kernel verification (\texttt{BCRGapBreakthrough.lean}, standard Lean axioms, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), archived at \url{https://github.com/jagritvats/steiner-bcr-gap}.
+We thank Robert Vicari for introducing the two-layer integer simplex lattice family $\mathrm{SI}_{d, s}$~\cite{Vic20} on which this work builds. Large language models were used during exploratory search, verification-script scaffolding, and \LaTeX{} drafting. Every proof, derivation, and citation was checked by the author, and all finite-graph and asymptotic bounds are verified by deterministic exact integer/rational arithmetic (\texttt{independent\_audit.py}, including concrete full-graph lifting, exact-integer Dreyfus--Wagner checks, the 67,204-arc concrete 200-dimensional check on $G_{8, 200}$, and all six bundled JSON certificates; plus \texttt{sparse\_partition\_simplex\_lp.py --certify-limit} certifying $D \in \{2, \dots, 6, 15, 28\}$) and pure-core \textsc{Lean 4.36.0} orbit-certificate kernel verification (\texttt{BCRGapBreakthrough.lean}, standard Lean axioms, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), archived at \url{https://github.com/jagritvats/steiner-bcr-gap}.
 
 \begin{thebibliography}{10}
 

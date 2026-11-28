@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these verification artifacts or cite these lower bounds, please cite this work using the metadata below."
 title: "Breaking the 6/5 and 73/60 Integrality Gap Barriers for the Bidirected Cut Relaxation of Steiner Tree via Partition-Lattice Simplex Embeddings"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-11-28"
 license: MIT
 authors:
